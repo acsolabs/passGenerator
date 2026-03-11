@@ -3,17 +3,18 @@
 // Variables
 const passLengthInput = document.getElementById("password-length");
 const passLengthDisplay = document.getElementById("display-password-length");
+const passwordOutput = document.getElementById("password-output");
 const generateButton = document.getElementById("generateButton");
 const lowercaseOption = document.getElementById("lowercase");
 const uppercaseOption = document.getElementById("uppercase");
 const numberOption = document.getElementById("number");
 const symbolOption = document.getElementById("symbol");
+
+//datas
 const lowercaseList = "azertyuiopqsdfghjklmwxcvbn";
 const uppercaseList = lowercaseList.toUpperCase();
 const numberList = "1234567890";
 const symbolList = "&é#'{([-|è`_^ç@à])}=+$¤£^!§:/;.,?\"";
-
-console.log(symbolOption);
 
 // handle range value event
 passLengthInput.addEventListener("input", (e) => {
@@ -30,12 +31,20 @@ const getPassGenerator = () => {
   if (numberOption.checked) data.push(...numberList);
   if (symbolOption.checked) data.push(...symbolList);
 
-  console.log(Math.floor(Math.random() * data.length));
-
   for (let i = 0; i < passLengthDisplay.value; i++) {
     pass += data[Math.floor(Math.random() * data.length)];
-    console.log(pass);
   }
+  passwordOutput.value = pass;
+  generateButton.textContent = "Copy";
+
+  // Clipboard
+  passwordOutput.select();
+  navigator.clipboard.writeText(passwordOutput.value);
+
+  setTimeout(() => {
+    generateButton.textContent = "Generate pass";
+  }, 2000);
 };
 
+//callback main function in click Event
 generateButton.addEventListener("click", getPassGenerator);
